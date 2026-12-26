@@ -1,0 +1,15 @@
+{
+  "name": "twiggy",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w twiggy-api",
+    "test": "npm run test -w twiggy-api",
+    "seed": "npm run seed -w twiggy-api",
+    "eval": "npm run eval -w twiggy-api",
+    "db:generate": "npm run db:generate -w twiggy-api",
+    "db:migrate": "npm run db:migrate -w twiggy-api"
+  }
+}
