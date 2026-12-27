@@ -1,8 +1,7 @@
 import path from "node:path";
 import fs from "node:fs";
 import { drizzle as drizzlePg, type NodePgDatabase } from "drizzle-orm/node-postgres";
-import { drizzle as drizzlePglite, type PgliteDatabase } from "drizzle-orm/pglite";
-import { PGlite } from "@electric-sql/pglite";
+import type { PgliteDatabase } from "drizzle-orm/pglite";
 import { Pool } from "pg";
 import * as schema from "./schema";
 import { ensureSchema } from "./bootstrap";
@@ -37,9 +36,14 @@ async function createDbState(): Promise<DbState> {
     };
   }
 
+  const [{ PGlite }, { drizzle: drizzlePglite }] = await Promise.all([
+    import("@electric-sql/pglite"),
+    import("drizzle-orm/pglite"),
+  ]);
+
   const pgliteDir = process.env.PGLITE_DIR?.trim() || ".data/pglite";
   if (pgliteDir !== "memory://") {
-    const resolved = path.resolve(process.cwd(), pgliteDir);
+    const resolved = path.resolve(/*turbopackIgnore: true*/ process.cwd(), pgliteDir);
     fs.mkdirSync(path.dirname(resolved), { recursive: true });
     const client = new PGlite(resolved);
     await client.waitReady;
@@ -94,6 +98,10 @@ export async function createInMemoryDb(): Promise<{
   db: TwiggyDb;
   close: () => Promise<void>;
 }> {
+  const [{ PGlite }, { drizzle: drizzlePglite }] = await Promise.all([
+    import("@electric-sql/pglite"),
+    import("drizzle-orm/pglite"),
+  ]);
   const client = new PGlite();
   await client.waitReady;
   const db = drizzlePglite(client, { schema });
