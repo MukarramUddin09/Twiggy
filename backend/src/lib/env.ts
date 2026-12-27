@@ -32,7 +32,12 @@ export function isCookieSecure(): boolean {
 export function getAllowedOrigins(): string[] {
   const raw = process.env.ALLOWED_ORIGINS;
   if (!raw || raw.trim() === "") {
-    return ["http://localhost:3000", "http://127.0.0.1:3000"];
+    return [
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+      "http://localhost:3001",
+      "http://127.0.0.1:3001",
+    ];
   }
   return raw
     .split(",")

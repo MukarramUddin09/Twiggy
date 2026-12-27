@@ -39,8 +39,8 @@ export function resolveDataDir(explicitDir?: string): string {
   }
   const candidates = [
     path.resolve(process.cwd(), "data"),
-    path.resolve(process.cwd(), "../../data"),
-    path.resolve(__dirname, "../../../../data"),
+    path.resolve(process.cwd(), "../data"),
+    path.resolve(__dirname, "../../../data"),
   ];
   for (const dir of candidates) {
     if (fs.existsSync(path.join(dir, "restaurants.json"))) {

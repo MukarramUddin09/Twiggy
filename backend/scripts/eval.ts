@@ -98,7 +98,7 @@ function parseArgs(argv: string[]) {
   if (!intentsPath) {
     const candidates = [
       path.resolve(process.cwd(), "data/intents.json"),
-      path.resolve(process.cwd(), "../../data/intents.json"),
+      path.resolve(process.cwd(), "../data/intents.json"),
     ];
     intentsPath = candidates.find((c) => fs.existsSync(c)) ?? candidates[0];
   }
